@@ -188,3 +188,8 @@ PAGES = [
     ],
 },
 ]
+
+
+# --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la unealta site-ului
+import site_energiemobila as _s_top
+_s_top.SITE['top_offer'] = {'text': '<b>Cât ține stația ta?</b> Calculează autonomia pentru frigider, centrală, router sau laptop.', 'href': '/calculator-autonomie.html', 'btn': 'Calculează autonomia'}
