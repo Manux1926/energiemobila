@@ -193,3 +193,21 @@ PAGES = [
 # --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la unealta site-ului
 import site_energiemobila as _s_top
 _s_top.SITE['top_offer'] = {'text': '<b>Cât ține stația ta?</b> Calculează autonomia pentru frigider, centrală, router sau laptop.', 'href': '/calculator-autonomie.html', 'btn': 'Calculează autonomia'}
+
+
+# --- 4 dic 2026: linkuri de afiliere Profitshare (site aprobat 4 dic) + fotografii de produs de la magazin
+import site_energiemobila_p as _p_aff
+_AFF = {
+    'ecoflow-delta-3-max': {'price': '5.900 lei', 'price_ron': 5900, 'old': '~6.000 lei', 'link': 'https://l.profitshare.ro/l/17828761', 'link_label': 'Vezi oferta la Vexio', 'store': 'pagina produsului la Vexio.ro', 'price_note': 'Preț văzut la Vexio.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.vexio.ro/images/products/img_202509251351/3274969/full/powerstation-ecoflow-statie-de-incarcare-portabila-ecoflow-delta-3-max-2048wh-2400w-7465798.png', 'img_credit': 'Foto: Vexio.ro'},
+    'anker-solix-f3000': {'price': '10.300 lei', 'price_ron': 10300, 'old': '~9.800 lei', 'link': 'https://l.profitshare.ro/l/17828763', 'link_label': 'Vezi oferta la Vexio', 'store': 'pagina produsului la Vexio.ro', 'price_note': 'Preț văzut la Vexio.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.vexio.ro/images/products/img_202601161332/3413536/full/powerstation-anker-solix-statie-de-alimentare-portabila-anker-solix-f3000-3-072wh-3600w-7690351.png', 'img_credit': 'Foto: Vexio.ro'},
+    'bluetti-premium-100-v2': {'price': '3.450 lei', 'price_ron': 3450, 'old': '3.590 lei', 'link': 'https://l.profitshare.ro/l/17828417', 'link_label': 'Vezi oferta la MatHaus', 'store': 'pagina produsului la MatHaus.ro', 'price_note': 'Preț văzut la MatHaus.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': None, 'img_credit': None},
+}
+for _x in _p_aff.PRODUCTS:
+    _u = _AFF.get(_x['slug'])
+    if not _u:
+        continue
+    for _k in ('price', 'price_ron', 'link', 'link_label', 'store', 'price_note'):
+        _x[_k] = _u[_k]
+    if _u['img']:
+        _x['img'], _x['img_credit'] = _u['img'], _u['img_credit']
+    _x['meta'] = _x.get('meta', '').replace(_u['old'], _u['price'].split(' (')[0])
