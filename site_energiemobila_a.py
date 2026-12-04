@@ -211,3 +211,154 @@ for _x in _p_aff.PRODUCTS:
     if _u['img']:
         _x['img'], _x['img_credit'] = _u['img'], _u['img_credit']
     _x['meta'] = _x.get('meta', '').replace(_u['old'], _u['price'].split(' (')[0])
+
+
+# --- 4 dic 2026: portada „escaparate” (stil Apple): erou animat, galerie, cifre mari, gamă, comparație
+import site_energiemobila as _s_home
+_PH = {x['slug']: x for x in _p_aff.PRODUCTS}
+_HAS_IMG = {'ecoflow-river-3-plus', 'ecoflow-delta-3-plus', 'bluetti-premium-100-v2', 'ecoflow-delta-3-max', 'anker-solix-f3000'}
+
+
+def _pic(slug, cls=''):
+    x = _PH[slug]
+    if slug in _HAS_IMG:
+        return '<img class="%s" src="/img/%s.webp" alt="%s" loading="lazy" decoding="async">' % (cls, slug, x['name'])
+    return '<div class="%s xa">%s</div>' % (cls, x.get('art', ''))
+
+
+def _wh(slug):
+    for k, v in _PH[slug]['keys']:
+        if k in ('Capacitate', 'Putere'):
+            return v
+    return ''
+
+
+_GAL = [
+    ('ecoflow-river-3-plus', '286 Wh.', 'Routerul merge toată noaptea.'),
+    ('ecoflow-delta-3-plus', '1 kWh.', 'Plină în aproximativ o oră.'),
+    ('bluetti-premium-100-v2', '2.000 W.', 'Cea mai multă putere din clasa de 1 kWh.'),
+    ('ecoflow-delta-3-max', '2 kWh.', 'O noapte întreagă fără curent, fără griji.'),
+    ('anker-solix-f3000', '3 kWh.', 'Alimentează aproape orice din casă.'),
+]
+_gal = ''.join('<a class="xg-card" href="/%s.html"><span class="xg-k">%s</span><b>%s</b><span class="xg-t">%s</span>%s<span class="xg-more">Află mai mult ›</span></a>'
+               % (s, _PH[s]['name'], h, t, _pic(s, 'xg-img')) for s, h, t in _GAL)
+
+_STATS = [('87', 'h', 'router Wi-Fi', '10 W'), ('17', 'h', 'frigider', '~50 W în medie'),
+          ('9', 'h', 'pompa centralei', '~100 W'), ('14', 'h', 'laptop', '60 W')]
+_stats = ''.join('<div class="xs-i"><div class="xs-n"><span data-to="%s">0</span><small>%s</small></div><div class="xs-l">%s</div><div class="xs-c">%s</div></div>'
+                 % (n, u, l, c) for n, u, l, c in _STATS)
+
+_line = ''
+for x in _p_aff.PRODUCTS:
+    aff = 'profitshare' in x.get('link', '')
+    _line += ('<div class="xl-card">%s<div class="xl-b"><span class="xl-r">%s</span><h3>%s</h3><div class="xl-big">%s</div><p>%s</p>'
+              '<div class="xl-p">%s</div><div class="xl-cta"><a class="xbtn" href="/%s.html">Detalii</a>%s</div></div></div>') % (
+        _pic(x['slug'], 'xl-img'), x.get('ribbon') or '&nbsp;', x['name'], _wh(x['slug']), x.get('tagline', ''), x['price'], x['slug'],
+        ('<a class="xlink" href="%s" rel="sponsored nofollow noopener" target="_blank">%s ›</a>' % (x['link'], x.get('link_label', 'Vezi oferta'))) if aff else '')
+
+
+def _cmp(slug, rows):
+    x = _PH[slug]
+    return '<div class="xc-col">%s<h3>%s</h3><p class="xc-t">%s</p><ul>%s</ul><div class="xc-p">%s</div><a class="xbtn" href="/%s.html">Detalii</a></div>' % (
+        _pic(slug, 'xc-img'), x['name'], x.get('tagline', ''), ''.join('<li><span>%s</span><b>%s</b></li>' % kv for kv in rows), x['price'], slug)
+
+
+_cmp_html = _cmp('ecoflow-river-3-plus', [('Capacitate', '286 Wh'), ('Putere', '600 W'), ('Router 10 W', '~24 h'), ('Frigider ~50 W', '~5 h'), ('Pentru', 'router, laptop, cort')]) + \
+    _cmp('ecoflow-delta-3-max', [('Capacitate', '2.048 Wh'), ('Putere', '2.400 W'), ('Router 10 W', '~174 h'), ('Frigider ~50 W', '~35 h'), ('Pentru', 'pene lungi, centrală, frigider')])
+
+_HERO_SVG = """<svg class="xh-svg" viewBox="0 0 900 420" role="img" aria-label="Animație: se ia curentul, stația portabilă alimentează frigiderul, routerul și lampa">
+<defs><radialGradient id="xglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3ff2b0" stop-opacity=".55"/><stop offset="1" stop-color="#3ff2b0" stop-opacity="0"/></radialGradient>
+<linearGradient id="xst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#141a22"/></linearGradient></defs>
+<g class="xh-stars" fill="#fff"><circle cx="80" cy="40" r="1.4"/><circle cx="190" cy="80" r="1"/><circle cx="320" cy="30" r="1.2"/><circle cx="610" cy="55" r="1.3"/><circle cx="760" cy="28" r="1"/><circle cx="840" cy="90" r="1.4"/></g>
+<path d="M120 400V220l170-110 170 110v180z" fill="#1b232d"/><path d="M100 230l190-125 190 125" fill="none" stroke="#2b3644" stroke-width="10" stroke-linejoin="round"/>
+<rect class="xh-win" x="160" y="250" width="70" height="60" rx="4"/><rect class="xh-win" x="350" y="250" width="70" height="60" rx="4"/><rect x="255" y="300" width="70" height="100" rx="4" fill="#121820"/>
+<line x1="0" y1="401" x2="900" y2="401" stroke="#222b36" stroke-width="2"/>
+<circle class="xh-glow" cx="560" cy="350" r="90" fill="url(#xglow)"/>
+<g transform="translate(515 300)"><rect width="90" height="100" rx="12" fill="url(#xst)" stroke="#3a4656"/><rect x="14" y="16" width="62" height="22" rx="4" fill="#0d1218"/><rect class="xh-bar" x="17" y="19" width="56" height="16" rx="3" fill="#3ff2b0"/>
+<circle cx="30" cy="70" r="7" fill="#0d1218"/><circle cx="60" cy="70" r="7" fill="#0d1218"/></g>
+<path class="xh-wire" d="M605 330 C 660 330 660 260 700 260"/><path class="xh-wire" d="M605 350 C 680 350 700 350 760 350"/><path class="xh-wire" d="M605 370 C 650 390 700 395 820 300"/>
+<g transform="translate(700 205)"><rect width="50" height="110" rx="6" fill="#d9dee5"/><line x1="0" y1="40" x2="50" y2="40" stroke="#aab3bf" stroke-width="3"/><rect x="40" y="12" width="4" height="18" rx="2" fill="#8b95a3"/><rect x="40" y="50" width="4" height="22" rx="2" fill="#8b95a3"/></g>
+<g transform="translate(760 330)"><rect width="56" height="20" rx="5" fill="#d9dee5"/><circle class="xh-led" cx="12" cy="10" r="3"/><circle class="xh-led" cx="24" cy="10" r="3"/><line x1="10" y1="0" x2="4" y2="-22" stroke="#d9dee5" stroke-width="3"/><line x1="46" y1="0" x2="52" y2="-22" stroke="#d9dee5" stroke-width="3"/></g>
+<g transform="translate(805 230)"><line x1="15" y1="30" x2="15" y2="70" stroke="#aab3bf" stroke-width="4"/><path d="M0 30 L30 30 L22 8 L8 8z" fill="#d9dee5"/><circle class="xh-lamp" cx="15" cy="34" r="30" fill="#ffd36b"/></g>
+<text class="xh-cap1" x="290" y="190" text-anchor="middle">22:14 · pană de curent</text>
+<text class="xh-cap2" x="660" y="180" text-anchor="middle">stația preia consumul</text>
+</svg>"""
+
+_HOME_TOP = """<style>
+.xh,.xg,.xs,.xl,.xc,.xsc{--x-ink:#1d1d1f;--x-mut:#6e6e73;--x-acc:#00a37a}
+.xh{background:radial-gradient(120% 90% at 50% 0,#1b2633 0,#0b0f14 60%);color:#f5f5f7;text-align:center;padding:70px 0 0;overflow:hidden}
+.xh .xey{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#3ff2b0;font-weight:700;margin:0 0 14px}
+.xh h1{font-size:clamp(38px,7vw,80px);line-height:1.04;letter-spacing:-.025em;margin:0 auto 18px;max-width:14ch;font-weight:800}
+.xh .xsub{font-size:clamp(18px,2.2vw,24px);color:#a1a1a6;max-width:36ch;margin:0 auto 26px;line-height:1.35}
+.xh .xctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.xbtn{display:inline-block;background:var(--x-acc,#00a37a);color:#fff!important;border-radius:980px;padding:11px 22px;font-weight:700;text-decoration:none;font-size:16px}
+.xbtn.ghost{background:transparent;color:#3ff2b0!important;border:1.5px solid #3ff2b0}
+.xlink{color:var(--x-acc,#00a37a);font-weight:700;text-decoration:none;font-size:16px}
+.xh-svg{display:block;width:min(1000px,100%);margin:0 auto}
+.xh-win{fill:#ffd36b;animation:xwin 9s infinite}.xh-lamp{opacity:0;animation:xlamp 9s infinite}.xh-glow{opacity:0;animation:xon 9s infinite}
+.xh-bar{transform-origin:17px 0;animation:xbar 9s infinite}.xh-wire{fill:none;stroke:#3ff2b0;stroke-width:3;stroke-dasharray:8 10;opacity:0;animation:xwire 9s infinite,xdash 1s linear infinite}
+.xh-led{fill:#3a4656;animation:xled 9s infinite}.xh-cap1,.xh-cap2{font:600 18px Inter,system-ui,sans-serif;fill:#a1a1a6}.xh-cap1{animation:xc1 9s infinite}.xh-cap2{fill:#3ff2b0;opacity:0;animation:xon 9s infinite}
+.xh-stars{opacity:.0;animation:xstars 9s infinite}
+@keyframes xwin{0%,18%{fill:#ffd36b}22%,100%{fill:#121820}}@keyframes xstars{0%,18%{opacity:0}26%,100%{opacity:.8}}
+@keyframes xon{0%,34%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}@keyframes xwire{0%,36%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
+@keyframes xlamp{0%,46%{opacity:0}52%,92%{opacity:.55}100%{opacity:0}}@keyframes xled{0%,48%{fill:#3a4656}52%,92%{fill:#3ff2b0}100%{fill:#3a4656}}
+@keyframes xbar{0%,40%{transform:scaleX(1)}92%{transform:scaleX(.72)}100%{transform:scaleX(1)}}@keyframes xdash{to{stroke-dashoffset:-18}}
+@keyframes xc1{0%,14%{opacity:0}22%,30%{opacity:1}38%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.xh *{animation:none!important}.xh-win{fill:#121820}.xh-lamp{opacity:.55}.xh-glow,.xh-wire,.xh-cap2{opacity:1}}
+.xnav{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #e5e5ea}
+.xnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}.xnav a{white-space:nowrap;color:#1d1d1f;text-decoration:none;font-size:15px;padding:6px 14px;border-radius:980px}.xnav a:hover{background:#ececf0}
+.xsec-h{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;line-height:1.08;margin:0 0 10px;font-weight:800;color:#1d1d1f}
+.xsec-p{font-size:clamp(17px,1.8vw,21px);color:#6e6e73;max-width:44ch;margin:0 0 28px}
+.xg{background:#f5f5f7;padding:70px 0}
+.xg-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
+.xg-card{flex:0 0 min(320px,80vw);scroll-snap-align:start;background:#fff;border-radius:28px;padding:28px 26px 24px;text-decoration:none;color:#1d1d1f;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.05);transition:transform .35s ease}
+.xg-card:hover{transform:scale(1.015)}
+.xg-k{font-size:13px;font-weight:700;color:#6e6e73;text-transform:uppercase;letter-spacing:.04em}.xg-card b{font-size:34px;letter-spacing:-.02em;margin:10px 0 2px;line-height:1.05}
+.xg-t{font-size:19px;line-height:1.3;color:#1d1d1f;font-weight:600;min-height:50px}.xg-img{width:100%;height:240px;object-fit:contain;margin:16px 0 8px}.xg-more{color:var(--x-acc);font-weight:700;margin-top:auto}
+.xs{background:#000;color:#f5f5f7;padding:80px 0;text-align:center}.xs .xsec-h{color:#f5f5f7}.xs .xsec-p{color:#a1a1a6;margin-left:auto;margin-right:auto}
+.xs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:10px 0 24px}
+.xs-i{background:#141417;border-radius:24px;padding:28px 18px}.xs-n{font-size:clamp(56px,7vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(180deg,#5ff7c4,#00a37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xs-n small{font-size:.42em;margin-left:4px}.xs-l{font-size:20px;font-weight:700;margin-top:10px}.xs-c{font-size:14px;color:#86868b}
+.xs .xnote{font-size:13px;color:#86868b;max-width:60ch;margin:0 auto 22px}
+.xl{background:#fff;padding:70px 0}.xl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.xl-card{background:#f5f5f7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}.xl-img{width:100%;height:220px;object-fit:contain;background:#fff;padding:18px;box-sizing:border-box}
+.xl-card .xa{height:220px;display:flex;align-items:center;justify-content:center;background:#fff}.xl-card .xa svg{max-height:200px}
+.xl-b{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}.xl-r{font-size:12px;font-weight:700;color:#bf4800;text-transform:uppercase;letter-spacing:.05em}
+.xl-b h3{margin:6px 0 2px;font-size:22px;color:#1d1d1f}.xl-big{font-size:40px;font-weight:800;letter-spacing:-.02em;color:#1d1d1f;line-height:1.1}
+.xl-b p{color:#6e6e73;font-size:16px;margin:8px 0 12px;flex:1}.xl-p{font-weight:700;color:#1d1d1f;margin-bottom:14px}.xl-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.xc{background:#f5f5f7;padding:70px 0}.xc-g{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.xc-g{grid-template-columns:1fr}}
+.xc-col{background:#fff;border-radius:28px;padding:28px;text-align:center}.xc-img{height:200px;width:100%;object-fit:contain}.xc-col h3{font-size:26px;margin:12px 0 4px}.xc-t{color:#6e6e73;min-height:48px}
+.xc-col ul{list-style:none;padding:0;margin:14px 0;text-align:left}.xc-col li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e5e5ea}.xc-col li span{color:#6e6e73}.xc-p{font-size:22px;font-weight:800;margin:6px 0 14px}
+.xsc{background:#fff;padding:70px 0}.xsc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.xsc a{border-radius:28px;padding:30px 26px;min-height:230px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.xsc a b{font-size:26px;line-height:1.15;letter-spacing:-.01em}.xsc a span{opacity:.85;margin-top:6px}.xsc a i{position:absolute;top:22px;right:24px;font-style:normal;font-size:46px}
+.xr{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.xr.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.xr{opacity:1;transform:none;transition:none}}
+</style>
+<section class="xh"><div class="wrap"><p class="xey">Stații de alimentare portabile 2026</p>
+<h1>Se ia curentul. Casa ta nu observă.</h1>
+<p class="xsub">Routerul, frigiderul și centrala merg mai departe. Alege stația potrivită în două minute.</p>
+<div class="xctas"><a class="xbtn" href="#gama">Vezi stațiile</a><a class="xbtn ghost" href="/calculator-autonomie.html">Calculează autonomia</a></div></div>
+""" + _HERO_SVG + """</section>
+<nav class="xnav" aria-label="Pe această pagină"><div class="wrap"><a href="#galerie">Pe scurt</a><a href="#cat-tine">Cât ține</a><a href="#gama">Toate stațiile</a><a href="#fata-in-fata">Față în față</a><a href="#situatii">Situații</a><a href="#modele">Detalii și comparator</a><a href="/ghiduri.html">Ghiduri</a></div></nav>
+<section class="xg" id="galerie"><div class="wrap"><h2 class="xsec-h xr">Pe scurt.</h2><p class="xsec-p xr">De la o stație mică pentru router la 3 kWh pentru toată casa. Glisează.</p>
+<div class="xg-row">""" + _gal + """</div></div></section>
+<section class="xs" id="cat-tine"><div class="wrap"><h2 class="xsec-h xr">Cât ține o stație de 1 kWh?</h2><p class="xsec-p xr">Mai mult decât crezi. Cifre estimate pentru un singur aparat pornit.</p>
+<div class="xs-g xr">""" + _stats + """</div>
+<p class="xnote">Estimare: 1.024 Wh × 85% eficiență ≈ 870 Wh utili, împărțiți la consumul mediu al aparatului. Consumul real diferă de la un aparat la altul; pune cifrele tale în calculator.</p>
+<a class="xbtn" href="/calculator-autonomie.html">Calculează pentru casa ta</a></div></section>
+<section class="xl" id="gama"><div class="wrap"><h2 class="xsec-h xr">Toate stațiile.</h2><p class="xsec-p xr">Șapte modele analizate, cu prețuri din magazinele din România.</p>
+<div class="xl-g">""" + _line + """</div></div></section>
+<section class="xc" id="fata-in-fata"><div class="wrap"><h2 class="xsec-h xr">Mică sau mare?</h2><p class="xsec-p xr">Cea mai ieftină și cea mai căutată pentru pene lungi, față în față.</p>
+<div class="xc-g xr">""" + _cmp_html + """</div></div></section>
+<section class="xsc" id="situatii"><div class="wrap"><h2 class="xsec-h xr">Pentru fiecare situație.</h2><p class="xsec-p xr">Ghidurile care răspund la întrebările reale.</p><div class="xsc-g xr">
+<a href="/pana-de-curent-iarna.html" style="background:linear-gradient(160deg,#1f3a5f,#0b1622)"><i>❄️</i><b>Pană de curent iarna</b><span>Ce ții pornit și cât îți trebuie.</span></a>
+<a href="/statie-portabila-centrala-termica.html" style="background:linear-gradient(160deg,#7a2e14,#2b0f06)"><i>🔥</i><b>Stație pentru centrala termică</b><span>Centrala pe gaz merge și fără rețea.</span></a>
+<a href="/panouri-fotovoltaice-balcon-2026.html" style="background:linear-gradient(160deg,#0f6b4f,#04261b)"><i>☀️</i><b>Panouri de balcon 2026</b><span>Ce e legal și cât scade factura.</span></a>
+<a href="/cum-alegi-statie-portabila.html" style="background:linear-gradient(160deg,#3d3d45,#121216)"><i>🔋</i><b>Cum alegi stația</b><span>Wh, W, LiFePO4, explicate simplu.</span></a>
+</div></div></section>
+<script>(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);
+e.target.querySelectorAll&&e.target.querySelectorAll('[data-to]').forEach(function(n){var to=+n.getAttribute('data-to'),t0=null;function st(t){t0=t0||t;var k=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}})},{threshold:.2}):null;
+document.querySelectorAll('.xr').forEach(function(el){if(io)io.observe(el);else{el.classList.add('on');el.querySelectorAll('[data-to]').forEach(function(n){n.textContent=n.getAttribute('data-to')})}})})();</script>"""
+
+_s_home.SITE['home_top'] = _HOME_TOP
