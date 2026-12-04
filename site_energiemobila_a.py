@@ -362,3 +362,43 @@ e.target.querySelectorAll&&e.target.querySelectorAll('[data-to]').forEach(functi
 document.querySelectorAll('.xr').forEach(function(el){if(io)io.observe(el);else{el.classList.add('on');el.querySelectorAll('[data-to]').forEach(function(n){n.textContent=n.getAttribute('data-to')})}})})();</script>"""
 
 _s_home.SITE['home_top'] = _HOME_TOP
+
+
+# --- 4 dic 2026 (2): portada escaparate generată de build.py, doar 3 stații (cele cu link de afiliere)
+_s_home.SITE.pop('home_top', None)
+_s_home.SITE['showcase'] = {
+    'acc': '#00a37a', 'glow': '#3ff2b0', 'hero_bg': '#1b2633',
+    'eyebrow': 'Stații de alimentare portabile 2026', 'h1': 'Se ia curentul. Casa ta nu observă.',
+    'sub': 'Routerul, frigiderul și centrala merg mai departe. Trei stații, alese pentru trei situații.',
+    'cta1': ('Vezi cele 3 stații', '#gama'), 'cta2': ('Calculează autonomia', '/calculator-autonomie.html'),
+    'svg': _HERO_SVG,
+    'css': """.xh-win{fill:#ffd36b;animation:xwin 9s infinite}.xh-lamp{opacity:0;animation:xlamp 9s infinite}.xh-glow{opacity:0;animation:xon 9s infinite}
+.xh-bar{transform-origin:17px 0;animation:xbar 9s infinite}.xh-wire{fill:none;stroke:#3ff2b0;stroke-width:3;stroke-dasharray:8 10;opacity:0;animation:xwire 9s infinite,xdash 1s linear infinite}
+.xh-led{fill:#3a4656;animation:xled 9s infinite}.xh-cap1,.xh-cap2{font:600 18px Inter,system-ui,sans-serif;fill:#a1a1a6}.xh-cap1{animation:xc1 9s infinite}.xh-cap2{fill:#3ff2b0;opacity:0;animation:xon 9s infinite}
+.xh-stars{opacity:0;animation:xstars 9s infinite}
+@keyframes xwin{0%,18%{fill:#ffd36b}22%,100%{fill:#121820}}@keyframes xstars{0%,18%{opacity:0}26%,100%{opacity:.8}}
+@keyframes xon{0%,34%{opacity:0}42%,92%{opacity:1}100%{opacity:0}}@keyframes xwire{0%,36%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
+@keyframes xlamp{0%,46%{opacity:0}52%,92%{opacity:.55}100%{opacity:0}}@keyframes xled{0%,48%{fill:#3a4656}52%,92%{fill:#3ff2b0}100%{fill:#3a4656}}
+@keyframes xbar{0%,40%{transform:scaleX(1)}92%{transform:scaleX(.72)}100%{transform:scaleX(1)}}@keyframes xdash{to{stroke-dashoffset:-18}}
+@keyframes xc1{0%,14%{opacity:0}22%,30%{opacity:1}38%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.xh-win{fill:#121820}.xh-lamp{opacity:.55}.xh-glow,.xh-wire,.xh-cap2{opacity:1}}""",
+    'nav': [('#galerie', 'Pe scurt'), ('#cifre', 'Cât ține'), ('#gama', 'Cele 3 stații'), ('#fata-in-fata', 'Față în față'), ('#situatii', 'Situații'), ('#compara', 'Comparator'), ('/ghiduri.html', 'Ghiduri')],
+    'gallery_h': 'Pe scurt.', 'gallery_p': '1, 2 sau 3 kWh. Alege după cât de lungă e pana pe care vrei s-o acoperi.',
+    'gallery': [('bluetti-premium-100-v2', '1 kWh.', 'Centrala, routerul și frigiderul, ore întregi.'),
+                ('ecoflow-delta-3-max', '2 kWh.', 'O noapte întreagă fără curent, fără griji.'),
+                ('anker-solix-f3000', '3 kWh.', 'Alimentează aproape orice din casă.')],
+    'stats_h': 'Cât ține o stație de 1 kWh?', 'stats_p': 'Mai mult decât crezi. Cifre estimate pentru un singur aparat pornit.',
+    'stats': [('87', 'h', 'router Wi-Fi', '10 W'), ('17', 'h', 'frigider', '~50 W în medie'), ('9', 'h', 'pompa centralei', '~100 W'), ('14', 'h', 'laptop', '60 W')],
+    'stats_note': 'Estimare: 1.024 Wh × 85% eficiență ≈ 870 Wh utili, împărțiți la consumul mediu al aparatului. Consumul real diferă de la un aparat la altul; pune cifrele tale în calculator.',
+    'stats_cta': ('Calculează pentru casa ta', '/calculator-autonomie.html'),
+    'line_h': 'Cele 3 stații.', 'line_p': 'Am păstrat doar ce merită: câte una pentru fiecare clasă de capacitate.',
+    'line': [('bluetti-premium-100-v2', '1.024 Wh'), ('ecoflow-delta-3-max', '2.048 Wh'), ('anker-solix-f3000', '3.072 Wh')],
+    'cmp_h': '1 kWh sau 2 kWh?', 'cmp_p': 'Diferența de preț e mare. Uite ce primești pentru ea.',
+    'cmp': [('bluetti-premium-100-v2', [('Capacitate', '1.024 Wh'), ('Putere', '2.000 W'), ('Frigider ~50 W', '~17 h'), ('Centrală ~100 W', '~9 h'), ('Chimie', 'LiFePO4')]),
+            ('ecoflow-delta-3-max', [('Capacitate', '2.048 Wh'), ('Putere', '2.400 W'), ('Frigider ~50 W', '~35 h'), ('Centrală ~100 W', '~17 h'), ('Pentru', 'pene lungi')])],
+    'sit_h': 'Pentru fiecare situație.', 'sit_p': 'Ghidurile care răspund la întrebările reale.',
+    'sit': [('/pana-de-curent-iarna.html', '❄️', 'Pană de curent iarna', 'Ce ții pornit și cât îți trebuie.', '#1f3a5f', '#0b1622'),
+            ('/statie-portabila-centrala-termica.html', '🔥', 'Stație pentru centrala termică', 'Centrala pe gaz merge și fără rețea.', '#7a2e14', '#2b0f06'),
+            ('/panouri-fotovoltaice-balcon-2026.html', '☀️', 'Panouri de balcon 2026', 'Ce e legal și cât scade factura.', '#0f6b4f', '#04261b'),
+            ('/cum-alegi-statie-portabila.html', '🔋', 'Cum alegi stația', 'Wh, W, LiFePO4, explicate simplu.', '#3d3d45', '#121216')],
+}
