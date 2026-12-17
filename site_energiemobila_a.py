@@ -402,3 +402,13 @@ _s_home.SITE['showcase'] = {
             ('/panouri-fotovoltaice-balcon-2026.html', '☀️', 'Panouri de balcon 2026', 'Ce e legal și cât scade factura.', '#0f6b4f', '#04261b'),
             ('/cum-alegi-statie-portabila.html', '🔋', 'Cum alegi stația', 'Wh, W, LiFePO4, explicate simplu.', '#3d3d45', '#121216')],
 }
+
+# --- 17 dic 2026: enfoque de nicho: stație portabilă pentru pană de curent acasă
+import site_energiemobila as _s_n, site_energiemobila_p as _p_n
+_p_n.CFG['title'] = 'Stație portabilă pentru pană de curent: centrală, frigider'
+_p_n.CFG['desc'] = ('Ce stație portabilă îți trebuie pentru pană de curent acasă: cât ține centrala termică, frigiderul și routerul, '
+                    'cele 3 modele care merită în 2026 și calculator de autonomie.')
+_p_n.CFG['h1'] = 'Stație portabilă pentru pană de curent: ce alegi și cât ține'
+_s_n.SITE['showcase']['eyebrow'] = 'Stații portabile pentru pană de curent'
+_s_n.SITE['showcase']['h1'] = 'Pană de curent? Casa ta nu observă.'
+_s_n.SITE['showcase']['sub'] = 'Centrala, frigiderul și routerul merg mai departe. Trei stații portabile, alese pentru casă, nu pentru camping.'
